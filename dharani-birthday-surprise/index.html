@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a082d">
+  <title>For Dharani 🐷 — A Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span>♥</span><span>✦</span><span>♥</span><span>✧</span><span>♥</span></div>
+  <header class="topbar"><div class="brand">D <span>♥</span></div><div class="top-note">A little world made just for you</div><button class="sound-btn" id="soundToggle" aria-label="Toggle music">♫ <span id="soundLabel">Music off</span></button></header>
+  <main>
+    <section class="screen active" id="welcome">
+      <div class="eyebrow">A SPECIAL DELIVERY FOR</div>
+      <div class="hero-heart">♡</div>
+      <p class="tiny">Hey, Dharani… (Pandi 🐷)</p>
+      <h1>Something lovely<br><em>is waiting for you.</em></h1>
+      <p class="sub">A tiny surprise, filled with big love.<br>Tap below when you're ready.</p>
+      <button class="primary" data-next="gift">Open your surprise <span>→</span></button>
+      <div class="bottom-hint">MADE WITH LOVE · JUST FOR YOU</div>
+    </section>
+
+    <section class="screen" id="gift">
+      <div class="eyebrow">STEP 01 · A LITTLE SURPRISE</div>
+      <h2>One little gift…<br><em>just for you.</em></h2>
+      <button class="gift-wrap" id="openGift" aria-label="Open gift"><span class="gift-bow">✦</span><span class="gift-box">🎁</span><span class="gift-glow"></span></button>
+      <p class="sub" id="giftHint">Tap the gift to unwrap a little happiness.</p>
+      <button class="primary hidden" id="giftNext" data-next="wishes">Let's celebrate <span>→</span></button>
+    </section>
+
+    <section class="screen" id="wishes">
+      <div class="eyebrow">STEP 02 · WISHES THAT BLOOM</div>
+      <h2>May your days<br><em>keep blooming.</em></h2>
+      <div class="wish-tree" aria-hidden="true"><div class="tree-trunk"></div><div class="tree-crown">🌸 🌷 🌸<br>🌺 ✨ 🌺<br>🌸 🌷 🌸</div></div>
+      <p class="sub">May every little dream find its way to you,<br>and may happiness choose you every day.</p>
+      <button class="primary" data-next="cake">There's more, Pandi <span>→</span></button>
+    </section>
+
+    <section class="screen" id="cake">
+      <div class="eyebrow">STEP 03 · MAKE A WISH</div>
+      <h2>It's your moment,<br><em>birthday girl!</em></h2>
+      <div class="cake-scene">
+        <div class="flames" id="flames"><i></i><i></i><i></i></div>
+        <div class="candles"><b></b><b></b><b></b></div>
+        <div class="cake-top"></div><div class="cake-body"><span>♥ ♥ ♥</span></div><div class="cake-plate"></div>
+      </div>
+      <p class="sub" id="cakeHint">Close your eyes, make a wish, then blow out the candles.</p>
+      <button class="primary" id="blowCandles">Blow the candles ✨</button>
+      <button class="primary hidden" id="cakeNext" data-next="balloons">Wish made! <span>→</span></button>
+    </section>
+
+    <section class="screen" id="balloons">
+      <div class="eyebrow">STEP 04 · POP A LITTLE JOY</div>
+      <h2>Little notes,<br><em>lots of love.</em></h2>
+      <p class="sub">Tap each balloon to open a wish.</p>
+      <div class="balloon-grid">
+        <button class="balloon b1" data-message="May you always have a reason to smile. You deserve all the good things!">♥<small>POP</small></button>
+        <button class="balloon b2" data-message="Keep being your funny, crazy, wonderful self. Never change!">♥<small>POP</small></button>
+        <button class="balloon b3" data-message="May your dreams grow bigger and your worries grow smaller.">♥<small>POP</small></button>
+        <button class="balloon b4" data-message="No matter how grown up you get, you'll always be our Pandi! 🐷">♥<small>POP</small></button>
+      </div>
+      <p class="message-card" id="balloonMessage">Your wishes are waiting inside…</p>
+      <button class="primary" data-next="voice">One more surprise <span>→</span></button>
+    </section>
+
+    <section class="screen" id="voice">
+      <div class="eyebrow">STEP 05 · A MESSAGE FROM THE HEART</div>
+      <h2>A voice note,<br><em>just for you.</em></h2>
+      <div class="mic-orb">🎙️</div>
+      <p class="sub">Record a personal birthday message here,<br>or choose an audio file you've already made.</p>
+      <div class="record-controls"><button class="secondary" id="recordBtn">● Start recording</button><label class="secondary upload-label">Upload audio<input type="file" id="audioUpload" accept="audio/*" hidden></label></div>
+      <audio id="audioPlayer" controls class="media-player hidden"></audio>
+      <p class="status" id="recordStatus">Your browser may ask for microphone permission.</p>
+      <button class="primary" data-next="memories">See our memories <span>→</span></button>
+    </section>
+
+    <section class="screen" id="memories">
+      <div class="eyebrow">STEP 06 · LITTLE MEMORY LANE</div>
+      <h2>Moments worth<br><em>keeping forever.</em></h2>
+      <p class="sub">Add your favourite photos and turn this into your own memory wall.</p>
+      <label class="upload-photo">＋ Add your photos<input type="file" id="photoUpload" accept="image/*" multiple hidden></label>
+      <div class="photo-grid" id="photoGrid">
+        <div class="photo-placeholder"><span>♡</span><small>Your favourite memory</small></div>
+        <div class="photo-placeholder"><span>✦</span><small>A silly moment</small></div>
+        <div class="photo-placeholder"><span>🌷</span><small>A day to remember</small></div>
+      </div>
+      <p class="status">Photos you select appear here. They stay in this browser session.</p>
+      <button class="primary" data-next="final">The final surprise <span>→</span></button>
+    </section>
+
+    <section class="screen" id="final">
+      <div class="eyebrow">JUST ONE LAST THING</div>
+      <div class="final-icon">💗</div>
+      <h1>Happy Birthday,<br><em>Dharani!</em></h1>
+      <div class="letter">
+        <p>Dear Pandi 🐷,</p>
+        <p>Today is all about you. I hope this new year of your life brings you endless smiles, beautiful memories, courage for every dream, and love in every little moment.</p>
+        <p>Keep laughing, keep shining, and keep being the one and only you. You are loved more than words can say. Have the happiest birthday!</p>
+        <p class="sign">With lots of love, always ♡</p>
+      </div>
+      <div class="confetti-heart">♥　✦　♥　✧　♥</div>
+      <button class="secondary" id="replayBtn">↻ Replay the surprise</button>
+    </section>
+  </main>
+  <footer>CRAFTED WITH ♥ FOR DHARANI · 07 DECEMBER 2026</footer>
+  <audio id="bgMusic" loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>
