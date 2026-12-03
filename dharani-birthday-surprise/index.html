@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><span>♥</span><span>✦</span><span>♥</span><span>✧</span><span>♥</span></div>
-  <header class="topbar"><div class="brand">D <span>♥</span></div><div class="top-note">A little world made just for you</div><button class="sound-btn" id="soundToggle" aria-label="Toggle music">♫ <span id="soundLabel">Music off</span></button></header>
+  <header class="topbar"><div class="brand">D <span>♥</span></div><div class="top-note">A little world made just for you</div><button class="sound-btn" id="soundToggle" aria-label="Birthday music starts when you blow out the candles" disabled>♫ <span id="soundLabel">After candles</span></button><input type="file" id="musicUpload" accept="audio/*" hidden></header>
   <main>
     <section class="screen active" id="welcome">
       <div class="eyebrow">A SPECIAL DELIVERY FOR</div>
@@ -71,24 +71,27 @@
       <div class="eyebrow">STEP 05 · A MESSAGE FROM THE HEART</div>
       <h2>A voice note,<br><em>just for you.</em></h2>
       <div class="mic-orb">🎙️</div>
-      <p class="sub">Record a personal birthday message here,<br>or choose an audio file you've already made.</p>
+      <p class="sub">A voice message, just for you.<br>Listen here, or record your own.</p>
       <div class="record-controls"><button class="secondary" id="recordBtn">● Start recording</button><label class="secondary upload-label">Upload audio<input type="file" id="audioUpload" accept="audio/*" hidden></label></div>
-      <audio id="audioPlayer" controls class="media-player hidden"></audio>
-      <p class="status" id="recordStatus">Your browser may ask for microphone permission.</p>
+      <audio id="audioPlayer" src="audio/voice-note.mp3" controls preload="metadata" class="media-player"></audio>
+      <p class="status" id="recordStatus">Tap play to hear your voice note. You can also record or upload another message.</p>
       <button class="primary" data-next="memories">See our memories <span>→</span></button>
     </section>
 
     <section class="screen" id="memories">
       <div class="eyebrow">STEP 06 · LITTLE MEMORY LANE</div>
       <h2>Moments worth<br><em>keeping forever.</em></h2>
-      <p class="sub">Add your favourite photos and turn this into your own memory wall.</p>
+      <p class="sub">A few favourite moments, saved here just for you.</p>
       <label class="upload-photo">＋ Add your photos<input type="file" id="photoUpload" accept="image/*" multiple hidden></label>
       <div class="photo-grid" id="photoGrid">
-        <div class="photo-placeholder"><span>♡</span><small>Your favourite memory</small></div>
-        <div class="photo-placeholder"><span>✦</span><small>A silly moment</small></div>
-        <div class="photo-placeholder"><span>🌷</span><small>A day to remember</small></div>
+        <div class="photo-tile"><img src="photos/memory-01.jpeg" alt="Dharani sharing a selfie with friends"></div>
+        <div class="photo-tile"><img src="photos/memory-02.jpeg" alt="Dharani and a friend taking a mirror selfie"></div>
+        <div class="photo-tile"><img src="photos/memory-03.jpeg" alt="Dharani dressed up with a tiara as a child"></div>
+        <div class="photo-tile"><img src="photos/memory-04.jpeg" alt="Dharani smiling beside a friend"></div>
+        <div class="photo-tile"><img src="photos/memory-05.jpeg" alt="Dharani in a traditional costume as a child"></div>
+        <div class="photo-tile"><img src="photos/memory-06.jpeg" alt="Dharani posing with two friends"></div>
       </div>
-      <p class="status">Photos you select appear here. They stay in this browser session.</p>
+      <p class="status">Add more photos anytime; selected photos stay in this browser session.</p>
       <button class="primary" data-next="final">The final surprise <span>→</span></button>
     </section>
 
@@ -97,17 +100,18 @@
       <div class="final-icon">💗</div>
       <h1>Happy Birthday,<br><em>Dharani!</em></h1>
       <div class="letter">
-        <p>Dear Pandi 🐷,</p>
-        <p>Today is all about you. I hope this new year of your life brings you endless smiles, beautiful memories, courage for every dream, and love in every little moment.</p>
-        <p>Keep laughing, keep shining, and keep being the one and only you. You are loved more than words can say. Have the happiest birthday!</p>
-        <p class="sign">With lots of love, always ♡</p>
+        <p><strong>Dear Pandi 🐷❤️,</strong></p>
+        <p>Happy Birthday to my favourite sister! 🥹💗 You are not just my sister, you are a precious part of my life. I may tease you and fight with you, but deep inside, I love you more than words can express.</p>
+        <p>No matter what happens, I'll always be there for you. I never want to lose you or leave you. May your life always be filled with happiness, love, and beautiful memories.</p>
+        <p><strong>Stay happy, keep smiling, and remember that you'll always be my favourite person. I love you forever, Pandi! 🫂❤️</strong></p>
+        <p class="sign">With endless love, always ♡</p>
       </div>
       <div class="confetti-heart">♥　✦　♥　✧　♥</div>
       <button class="secondary" id="replayBtn">↻ Replay the surprise</button>
     </section>
   </main>
   <footer>CRAFTED WITH ♥ FOR DHARANI · 07 DECEMBER 2026</footer>
-  <audio id="bgMusic" loop></audio>
+  <audio id="bgMusic" src="audio/birthday-instrumental.mp3" loop></audio>
   <script src="script.js"></script>
 </body>
 </html>
